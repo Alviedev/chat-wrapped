@@ -41,7 +41,12 @@ The browser enforces this, not the site's code. If a script tried to send data o
 
 The site is static files on Cloudflare Pages. Like any website, Cloudflare's servers handle the requests for those
 files (your IP address and browser type, for example). Your chat never travels over the network, so it is never part
-of any request. Cloudflare's Web Analytics and script injection are switched off for this hostname.
+of any request. Cloudflare Web Analytics, Zaraz and Rocket Loader are switched off for this hostname.
+
+One thing you may notice in the page source: Cloudflare's network adds a small bot-detection snippet
+(`/cdn-cgi/challenge-platform/...`) to pages on this domain. It is not part of this site's code, and the
+Content-Security-Policy blocks it (`script-src 'self'` refuses inline scripts), so it never runs. You'll see it
+refused in the browser console.
 
 ## Honest limits
 
