@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Privacy lock: this page may load its own files and nothing else. It cannot send anything, anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chat Wrapped · your WhatsApp chat, wrapped</title>
+<meta name="description" content="A Spotify-Wrapped-style recap of any WhatsApp group or 1-on-1 chat. Runs 100% in your browser: nothing is uploaded, ever.">
+<meta name="theme-color" content="#f6f0e2">
+<link rel="canonical" href="https://wrapped.alvie.dev/">
+<!-- Link previews (WhatsApp, iMessage, Slack, X...). Read by their servers, never by this page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chat Wrapped">
+<meta property="og:url" content="https://wrapped.alvie.dev/">
+<meta property="og:title" content="Chat Wrapped · your WhatsApp chat, wrapped">
+<meta property="og:description" content="Awards, inside jokes and who texts first, for group chats and couples. Runs 100% in your browser: nothing is uploaded.">
+<meta property="og:image" content="https://wrapped.alvie.dev/og.jpg">
+<meta property="og:image:secure_url" content="https://wrapped.alvie.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chat Wrapped: Your chats, wrapped. Awards, love counts and funniest messages, 100% in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chat Wrapped · your WhatsApp chat, wrapped">
+<meta name="twitter:description" content="Awards, inside jokes and who texts first, for group chats and couples. Runs 100% in your browser.">
+<meta name="twitter:image" content="https://wrapped.alvie.dev/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/parser.js" defer></script>
+<script src="js/sample.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="Chat Wrapped, home">
+    <span class="logo-mark" aria-hidden="true">💬</span><span>Chat <b>Wrapped</b></span>
+  </a>
+  <span class="lock-pill" title="This page is blocked from making network requests">🔒 offline-only</span>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="home" class="page-in">
+    <div class="hero sticker grid-paper">
+      <div class="deco" aria-hidden="true" id="heroDeco"></div>
+      <p class="hand kicker">your year in messages ↓</p>
+      <h1>Your chats,<br><span class="marker">wrapped.</span></h1>
+      <p class="lede">Drop in a WhatsApp export and get a Wrapped-style recap: awards, inside jokes, who carries the conversation. Works for <b>group chats</b> and <b>1-on-1s</b>, couples included.</p>
+
+      <label class="drop" id="drop" for="file">
+        <span class="drop-ico" aria-hidden="true">📦</span>
+        <b>Drop your exported chat here</b>
+        <small>the .zip or .txt WhatsApp gives you, or click to pick a file</small>
+        <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip">
+      </label>
+      <div class="err" id="err" role="alert"></div>
+      <div class="samples">
+        <span class="hand">no chat handy?</span>
+        <button class="btn btn-sun btn-sm" data-sample="group">Try a group sample</button>
+        <button class="btn btn-paper btn-sm" data-sample="duo">Try a couple sample</button>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <article class="receipt sticker" aria-labelledby="privTitle">
+        <h2 id="privTitle">Privacy receipt</h2>
+        <p class="receipt-sub">What happens to your chat</p>
+        <ul>
+          <li><span>Uploaded to a server</span><b>NEVER</b></li>
+          <li><span>Stored after you close the tab</span><b>NEVER</b></li>
+          <li><span>Analytics, cookies, trackers</span><b>NONE</b></li>
+          <li><span>AI reading your messages</span><b>NONE</b></li>
+          <li><span>Network requests allowed</span><b>0</b></li>
+        </ul>
+        <p class="receipt-total"><span>Where your chat goes</span><b>your browser</b></p>
+        <p class="fine">The page ships with a Content-Security-Policy that blocks every outgoing connection (<code>connect-src 'none'</code>, <code>form-action 'none'</code>). Even if someone wanted to, the code can't phone home. Load the page, then switch off Wi-Fi if you want to be sure: it keeps working.</p>
+      </article>
+
+      <article class="howto" aria-labelledby="howTitle">
+        <h2 id="howTitle">How to export a chat</h2>
+        <div class="steps">
+          <div class="step sticker pinned" style="--tilt:-.5deg;--tape:var(--color-bubble)"><span class="tape"></span><span class="num">1</span><p>Open the chat in WhatsApp and tap its <b>name</b> at the top (iPhone) or <b>⋮ → More</b> (Android).</p></div>
+          <div class="step sticker pinned" style="--tilt:.4deg;--tape:var(--color-lilac)"><span class="tape"></span><span class="num">2</span><p>Choose <b>Export chat</b> and pick <b>Without media</b>. It's faster and still counts every photo.</p></div>
+          <div class="step sticker pinned" style="--tilt:-.3deg;--tape:var(--color-sun)"><span class="tape"></span><span class="num">3</span><p>Save the file (Files, Drive, email to yourself) and drop it above. That's it.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results" hidden>
+    <div class="controls sticker" id="controls">
+      <button class="btn btn-paper btn-sm" id="back">← New chat</button>
+      <label>Year <select id="year"></select></label>
+      <label class="check"><input type="checkbox" id="anon"> Anonymize names</label>
+      <button class="btn btn-paper btn-sm" id="swap" title="Use if dates look wrong">Dates: <span id="order"></span> ⇄</button>
+      <button class="btn btn-paper btn-sm" id="csv">Counts (CSV)</button>
+    </div>
+    <div id="out"></div>
+  </section>
+</main>
+
+<div class="story" id="story" role="dialog" aria-modal="true" aria-label="Your Wrapped story"><div class="slide" id="slide"></div></div>
+
+<footer class="foot">
+  <p>Made by <a class="link" href="https://alvie.dev" rel="noreferrer">Alvie</a>. Not affiliated with WhatsApp or Meta. System notices and Meta AI replies aren't counted. Words and topics come from plain counting, no AI. Your export only has what's still on your phone.</p>
+</footer>
+</body>
+</html>
